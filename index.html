@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>受験番号チェック文字計算</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  input, #result {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 48px;
+  }
+  input { width: 4ch; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <input id="digits" type="text" inputmode="numeric" maxlength="4" autocomplete="off" autofocus aria-label="数字4桁">
+  <div id="result" aria-live="polite">----?</div>
+</main>
+<script>
+  var input = document.getElementById("digits");
+  var result = document.getElementById("result");
+
+  input.addEventListener("input", function () {
+    var s = input.value.replace(/[^0-9]/g, "").slice(0, 4);
+    input.value = s;
+    result.textContent = s.length < 4
+      ? (s + "----").slice(0, 4) + "?"
+      : s + "ABCHKMRUXYZ"[(99 - 4*s[0] - 3*s[1] - 2*s[2] - s[3]) % 11];
+  });
+</script>
+</body>
+</html>
