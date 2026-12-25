@@ -17,10 +17,12 @@
     font-size: 48px;
   }
   input { width: 4ch; text-align: center; }
+  label { display: block; font-size: 20px; }
 </style>
 </head>
 <body>
 <main>
+  <label for="digits">受験番号</label>
   <input id="digits" type="text" inputmode="numeric" maxlength="4" autocomplete="off" autofocus aria-label="数字4桁">
   <div id="result" aria-live="polite">----?</div>
 </main>
